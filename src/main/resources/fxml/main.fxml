@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.parqueadero.controller.MainController"
+            styleClass="root-pane">
+    <top>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" styleClass="header-bar" spacing="16">
+                <padding>
+                    <Insets top="18" right="24" bottom="18" left="24"/>
+                </padding>
+                <VBox spacing="2">
+                    <Label text="Parqueadero El Cacique" styleClass="app-title"/>
+                    <Label text="Sistema de gestión de entradas, salidas y cobros" styleClass="app-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="● En operación" styleClass="status-badge"/>
+            </HBox>
+
+
+            <HBox spacing="16" styleClass="dashboard-row">
+                <padding>
+                    <Insets top="18" right="24" bottom="8" left="24"/>
+                </padding>
+                <VBox styleClass="card stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="CARROS / CAMIONETAS" styleClass="card-label"/>
+                    <HBox spacing="18" alignment="BOTTOM_LEFT">
+                        <VBox spacing="2">
+                            <Label text="Total" styleClass="mini-label"/>
+                            <Label fx:id="lblCarrosTotal" text="40" styleClass="stat-value"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="Ocupados" styleClass="mini-label"/>
+                            <Label fx:id="lblCarrosOcupados" text="0" styleClass="stat-value occupied"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="Disponibles" styleClass="mini-label"/>
+                            <Label fx:id="lblCarrosDisponibles" text="40" styleClass="stat-value available"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="card stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="MOTOS" styleClass="card-label"/>
+                    <HBox spacing="18" alignment="BOTTOM_LEFT">
+                        <VBox spacing="2">
+                            <Label text="Total" styleClass="mini-label"/>
+                            <Label fx:id="lblMotosTotal" text="25" styleClass="stat-value"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="Ocupadas" styleClass="mini-label"/>
+                            <Label fx:id="lblMotosOcupadas" text="0" styleClass="stat-value occupied"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="Disponibles" styleClass="mini-label"/>
+                            <Label fx:id="lblMotosDisponibles" text="25" styleClass="stat-value available"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="card stat-card accent-card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="TOTAL VEHÍCULOS DENTRO" styleClass="card-label"/>
+                    <Label fx:id="lblTotalDentro" text="0" styleClass="stat-value-big"/>
+                    <Label text="Actualizado en tiempo real" styleClass="mini-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <padding>
+                <Insets top="8" right="24" bottom="18" left="24"/>
+            </padding>
+
+
+            <Tab text="Registrar entrada">
+                <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                    <VBox spacing="18" styleClass="content-area">
+                        <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+                        <VBox styleClass="card form-card" spacing="14">
+                            <Label text="Nueva entrada de vehículo" styleClass="section-title"/>
+                            <Label text="Complete los datos para registrar el ingreso y generar el ticket." styleClass="section-subtitle"/>
+
+                            <GridPane hgap="16" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="35"/>
+                                    <ColumnConstraints percentWidth="35"/>
+                                    <ColumnConstraints percentWidth="30"/>
+                                </columnConstraints>
+
+                                <Label text="Placa *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtPlacaEntrada" promptText="Ej: ABC123 o ABC12D" styleClass="input" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                                <Label text="Tipo de vehículo *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <ComboBox fx:id="cmbTipoEntrada" maxWidth="Infinity" styleClass="input" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Condición" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <CheckBox fx:id="chkElectrico" text="Vehículo eléctrico" styleClass="check" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+                                <Label text="Fecha y hora de ingreso *" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtFechaEntrada" promptText="dd/MM/yyyy HH:mm" styleClass="input" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+                                <Label text=" " styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <CheckBox fx:id="chkHoraActualEntrada" text="Usar hora actual" styleClass="check" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Button text="Registrar entrada" onAction="#onRegistrarEntrada" styleClass="btn-primary"/>
+                                <Button text="Limpiar" onAction="#onLimpiarEntrada" styleClass="btn-secondary"/>
+                            </HBox>
+                            <Label fx:id="lblMensajeEntrada" text="" wrapText="true" styleClass="message-label"/>
+                        </VBox>
+
+                        <VBox styleClass="card info-card" spacing="8">
+                            <Label text="Reglas rápidas" styleClass="section-title-small"/>
+                            <Label text="• Carro/Camioneta: 3 letras + 3 números (ABC123).  Moto: 3 letras + 2 números + 1 letra (ABC12D)." styleClass="hint-text"/>
+                            <Label text="• La camioneta ocupa cupo de carro y no puede ser eléctrica." styleClass="hint-text"/>
+                            <Label text="• La placa se normaliza automáticamente (mayúsculas, sin espacios ni guiones)." styleClass="hint-text"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+
+            <Tab text="Registrar salida">
+                <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                    <VBox spacing="18" styleClass="content-area">
+                        <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+
+                        <VBox styleClass="card form-card" spacing="14">
+                            <Label text="Registrar salida y cobro" styleClass="section-title"/>
+                            <Label text="Busque el vehículo activo, calcule el cobro y confirme la salida." styleClass="section-subtitle"/>
+
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Placa o número de ticket" styleClass="field-label"/>
+                                    <TextField fx:id="txtBuscarSalida" promptText="Ej: ABC123 o T-0001" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="6" alignment="BOTTOM_LEFT">
+                                    <Label text=" " styleClass="field-label"/>
+                                    <Button text="Buscar vehículo" onAction="#onBuscarSalida" styleClass="btn-primary"/>
+                                </VBox>
+                            </HBox>
+
+                            <GridPane hgap="16" vgap="8" styleClass="detail-grid">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="25"/>
+                                    <ColumnConstraints percentWidth="25"/>
+                                    <ColumnConstraints percentWidth="25"/>
+                                    <ColumnConstraints percentWidth="25"/>
+                                </columnConstraints>
+                                <Label text="Ticket" styleClass="mini-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblSalidaTicket" text="-" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label text="Tipo" styleClass="mini-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label fx:id="lblSalidaTipo" text="-" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Ingreso" styleClass="mini-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <Label fx:id="lblSalidaIngreso" text="-" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                <Label text="Estado" styleClass="mini-label" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                <Label fx:id="lblSalidaEstado" text="-" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                            </GridPane>
+
+                            <Separator/>
+                            <GridPane hgap="16" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="35"/>
+                                    <ColumnConstraints percentWidth="35"/>
+                                    <ColumnConstraints percentWidth="30"/>
+                                </columnConstraints>
+                                <Label text="Fecha y hora de salida *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtFechaSalida" promptText="dd/MM/yyyy HH:mm" styleClass="input" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                                <Label text=" " styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <CheckBox fx:id="chkHoraActualSalida" text="Usar hora actual" styleClass="check" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Consumo kWh (solo eléctricos)" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <TextField fx:id="txtKwh" promptText="Ej: 12,5" styleClass="input" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                            </GridPane>
+
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Button text="Calcular cobro" onAction="#onCalcularCobro" styleClass="btn-primary"/>
+                                <Button fx:id="btnConfirmarSalida" text="Confirmar salida" onAction="#onConfirmarSalida" styleClass="btn-success"/>
+                            </HBox>
+                            <Label fx:id="lblMensajeSalida" text="" wrapText="true" styleClass="message-label"/>
+                        </VBox>
+
+                        <VBox styleClass="card form-card" spacing="10">
+                            <Label text="Detalle de cobro" styleClass="section-title-small"/>
+                            <TextArea fx:id="txtDetalleCobro" editable="false" wrapText="false" prefRowCount="14"
+                                      styleClass="detail-area" promptText="Aquí se mostrará el detalle antes de confirmar la salida."/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+
+            <Tab text="Anular ticket">
+                <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                    <VBox spacing="18" styleClass="content-area">
+                        <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+                        <VBox styleClass="card form-card" spacing="14">
+                            <Label text="Anular ticket activo" styleClass="section-title"/>
+                            <Label text="Busque un ticket activo por placa o número. La anulación libera el cupo y no genera cobro." styleClass="section-subtitle"/>
+
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Placa o número de ticket" styleClass="field-label"/>
+                                    <TextField fx:id="txtBuscarAnular" promptText="Ej: ABC123 o T-0001" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="6" alignment="BOTTOM_LEFT">
+                                    <Label text=" " styleClass="field-label"/>
+                                    <Button text="Buscar" onAction="#onBuscarAnular" styleClass="btn-primary"/>
+                                </VBox>
+                            </HBox>
+
+                            <VBox styleClass="info-box" spacing="6">
+                                <Label text="Información del ticket" styleClass="mini-label"/>
+                                <Label fx:id="lblAnularInfo" text="Sin consulta." wrapText="true" styleClass="detail-value"/>
+                            </VBox>
+
+                            <HBox spacing="12">
+                                <Button text="Anular ticket" onAction="#onAnularTicket" styleClass="btn-danger"/>
+                            </HBox>
+                            <Label fx:id="lblMensajeAnular" text="" wrapText="true" styleClass="message-label"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+
+            <Tab text="Vehículos dentro">
+                <VBox spacing="12" styleClass="content-area">
+                    <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+                    <VBox styleClass="card form-card" spacing="12" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT">
+                            <VBox spacing="2">
+                                <Label text="Vehículos actualmente dentro" styleClass="section-title"/>
+                                <Label text="Lista en tiempo real de tickets activos." styleClass="section-subtitle"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Actualizar" onAction="#onActualizarTabla" styleClass="btn-secondary"/>
+                        </HBox>
+                        <TableView fx:id="tablaActivos" VBox.vgrow="ALWAYS" styleClass="data-table">
+                            <columns>
+                                <TableColumn fx:id="colTicket" text="Ticket" prefWidth="100"/>
+                                <TableColumn fx:id="colPlaca" text="Placa" prefWidth="120"/>
+                                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140"/>
+                                <TableColumn fx:id="colElectrico" text="Eléctrico" prefWidth="90"/>
+                                <TableColumn fx:id="colIngreso" text="Fecha de ingreso" prefWidth="170"/>
+                                <TableColumn fx:id="colTiempo" text="Tiempo transcurrido" prefWidth="150"/>
+                                <TableColumn fx:id="colCupo" text="Cupo ocupado" prefWidth="120"/>
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </Tab>
+
+
+            <Tab text="Cierre de caja">
+                <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                    <VBox spacing="18" styleClass="content-area">
+                        <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+                        <VBox styleClass="card form-card" spacing="14">
+                            <Label text="Cierre de caja" styleClass="section-title"/>
+                            <Label text="Genere el cierre por fecha de salida. Se incluyen tickets cerrados (no anulados)." styleClass="section-subtitle"/>
+
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <VBox spacing="6">
+                                    <Label text="Fecha del cierre" styleClass="field-label"/>
+                                    <DatePicker fx:id="dpCierre" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="6" alignment="BOTTOM_LEFT">
+                                    <Label text=" " styleClass="field-label"/>
+                                    <Button text="Generar cierre" onAction="#onGenerarCierre" styleClass="btn-primary"/>
+                                </VBox>
+                            </HBox>
+
+                            <GridPane hgap="20" vgap="10" styleClass="summary-grid">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="40"/>
+                                    <ColumnConstraints percentWidth="60"/>
+                                </columnConstraints>
+                                <Label text="Carros" styleClass="summary-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblCierreCarros" text="0 | $0" styleClass="summary-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Camionetas" styleClass="summary-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblCierreCamionetas" text="0 | $0" styleClass="summary-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Motos" styleClass="summary-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblCierreMotos" text="0 | $0" styleClass="summary-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Energía (informativa)" styleClass="summary-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblCierreEnergia" text="0.0 kWh | $0" styleClass="summary-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                <Label text="TOTAL RECAUDADO" styleClass="summary-label total" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblCierreTotal" text="0 | $0" styleClass="summary-value total" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <Label fx:id="lblMensajeCierre" text="" wrapText="true" styleClass="message-label"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
